@@ -36,7 +36,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;-webkit-tap-highlight-c
 .wg-overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:22px;background:#02050e73;backdrop-filter:blur(4px);transition:.18s}.wg-overlay.hide{opacity:0;pointer-events:none}
 .wg-message{width:min(500px,100%);padding:32px;border:1px solid #ffffff25;border-radius:23px;background:linear-gradient(145deg,#162343ef,#071020f2);box-shadow:0 24px 70px #0009;text-align:center}.wg-message>span{font-size:9px;letter-spacing:.2em;font-weight:900;color:#6ee6ff}.wg-message h3{font-size:clamp(27px,4vw,42px);line-height:1.08;letter-spacing:-.045em;margin:12px 0 11px}.wg-message p{margin:0 auto;color:#aab7ce;line-height:1.65;font-size:14px;max-width:390px}
 .wg-message-actions{display:flex;justify-content:center;gap:8px;margin-top:22px}.wg-message-actions button,.wg-message-actions a{min-height:47px;border:1px solid #ffffff1d;border-radius:13px;padding:0 18px;background:#ffffff0b;color:#fff;font-weight:900;cursor:pointer;align-items:center;justify-content:center}.wg-message-actions button{display:inline-flex;border:0;color:#06101c;background:linear-gradient(90deg,#8a7dff,#35d7ff)}.wg-message-actions a{display:none}.wg-message-actions a.show{display:inline-flex}
-.wg-touch{position:absolute;z-index:4;left:50%;bottom:13px;transform:translateX(-50%);display:none;gap:8px}.wg-touch button{width:72px;height:52px;border-radius:15px;border:1px solid #ffffff2c;background:#07101fc9;color:#fff;font-size:20px;backdrop-filter:blur(8px)}
+.wg-touch{position:absolute;z-index:4;inset:0;display:none;pointer-events:none}.wg-touch button{position:absolute;bottom:10px;width:68px;height:54px;border-radius:18px;border:1px solid #ffffff32;background:#07101fb8;color:#fff;font-size:22px;backdrop-filter:blur(8px);box-shadow:0 8px 28px #0007;pointer-events:auto;touch-action:none;user-select:none}.wg-touch button:active,.wg-touch button.pressed{background:#24365eda;border-color:#71e7ff;transform:scale(.94)}.wg-touch #wgLeft{left:10px}.wg-touch #wgRight{right:10px}.wg-touch #wgDash{bottom:72px;right:10px}
 .wg-controls{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:8px;padding:12px;background:#050b18e8;border-top:1px solid #ffffff15}.wg-controls button,.wg-controls a{min-height:49px;border:1px solid #ffffff15;border-radius:13px;background:#111b30;color:#e8effa;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}.wg-controls .wg-start{border:0;color:#06101c;background:linear-gradient(90deg,#8a7dff,#35d7ff)}.wg-controls .active{color:#80f0bc;border-color:#80f0bc75;background:#80f0bc14}.wg-controls .wg-play{border:0;color:#06101c;background:#fff;padding:0 17px}.wg-controls button:disabled{opacity:.38;cursor:not-allowed}
 .wg-links{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:15px;padding:19px 21px;border:1px solid #ffffff18;border-radius:20px;background:#ffffff08}.wg-links>div{display:flex;flex-direction:column;gap:5px}.wg-links span{font-size:9px;letter-spacing:.18em;color:#7adfff;font-weight:900}.wg-links strong{font-size:15px}.wg-links nav{position:static;background:transparent;border:0;backdrop-filter:none;display:flex;gap:8px}.wg-links a{min-height:44px;padding:0 15px;border-radius:13px;border:1px solid #ffffff18;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}.wg-links .wg-gp{background:linear-gradient(90deg,#8a7dff,#35d7ff);color:#06101c;border:0}
 @media(max-width:900px){.wg-head{grid-template-columns:1fr;align-items:start}.wg-hud{grid-template-columns:1fr 1.8fr .8fr}.wg-combo{display:none}.wg-controls{grid-template-columns:repeat(3,1fr)}.wg-links{align-items:stretch;flex-direction:column}.wg-links nav{display:grid;grid-template-columns:1fr 1fr}}
@@ -68,7 +68,8 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
 .wg-label #wgPowerBadge{border-color:#ffcc7070;color:#ffdc8c}.wg-label #wgPowerBadge.shield{border-color:#80f0bc70;color:#80f0bc}.wg-label #wgPowerBadge.magnet{border-color:#c99aff70;color:#d5b5ff}.wg-label #wgPowerBadge.cooldown{border-color:#ffffff18;color:#728096}
 .wg-touch .wg-dash{background:linear-gradient(145deg,#8a7dffdd,#35d7ffdd);border:0;color:#06101b;font-size:18px;font-weight:900}.wg-touch .wg-dash:disabled{background:#111b30;color:#647189;opacity:.8}
 .wg-stage canvas{cursor:ew-resize}.wg-energybar i{transition:width .12s ease,background .2s ease}.wg-energybar i.danger{background:linear-gradient(90deg,#ff4668,#ffb36b);box-shadow:0 0 14px #ff5c72}
-@media(max-width:620px){.wg-label{gap:4px;left:8px;top:7px}.wg-label span,.wg-label b{font-size:6px;padding:5px 6px}.wg-touch{gap:5px}.wg-touch button{width:58px}.wg-touch .wg-dash{width:50px}}
+.wg-control-hint{position:absolute;z-index:3;left:50%;bottom:12px;transform:translateX(-50%);max-width:calc(100% - 180px);padding:6px 10px;border:1px solid #35d7ff29;border-radius:999px;background:#06101eb0;color:#9eeeff;font-size:8px;font-weight:900;letter-spacing:.08em;pointer-events:none;opacity:.88;transition:opacity .3s}.wg-control-hint.hide{opacity:0}
+@media(max-width:620px){.wg-label{gap:4px;left:8px;top:7px}.wg-label span,.wg-label b{font-size:6px;padding:5px 6px}.wg-touch button{width:62px;height:48px}.wg-touch #wgDash{bottom:64px}.wg-control-hint{bottom:9px;font-size:7px;max-width:calc(100% - 150px);padding:5px 8px}}
 </style>
 </head>
 <body>
@@ -81,7 +82,7 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
 <div class="wg-head"><div><div class="wg-kicker">LOCAL IMPACT ARCADE</div><h2>동네 가게의 매력을<span>세상으로 발사!</span></h2></div><p><b>75초</b> 동안 홍보 에너지를 모으세요. 실드·자석·대시를 활용하고, 웨이브가 오를수록 강해지는 NOISE를 피하면 더 높은 점수를 얻습니다.</p></div>
 <div class="wg-box">
 <div class="wg-hud"><div class="wg-stat"><span>SCORE</span><strong id="wgScore">0000</strong></div><div class="wg-stat wg-energy"><span>SIGNAL</span><div class="wg-energybar"><i id="wgEnergyBar"></i></div><strong id="wgEnergy">100%</strong></div><div class="wg-stat"><span>TIME</span><strong id="wgTime">75</strong></div><div class="wg-stat wg-combo"><span>CHAIN</span><strong id="wgCombo">×1</strong></div></div>
-<div class="wg-stage"><canvas id="wgCanvas" aria-label="가게, 앱, 플레이 에너지와 파워업을 모으고 노이즈를 피하는 우주 러너 게임 화면"></canvas><div class="wg-label"><span>LOCAL SIGNAL</span><b id="wgAutoBadge">AUTO PILOT</b><b id="wgPowerBadge">DASH READY</b></div><div class="wg-overlay" id="wgOverlay"><div class="wg-message"><span id="wgKicker">READY?</span><h3 id="wgTitle">75초 홍보 미션에 도전하세요</h3><p id="wgBody">드래그·방향키로 이동하고, 더블 탭 또는 Space 키로 대시하세요.</p><div class="wg-message-actions"><button id="wgOverlayStart">게임 시작</button><a id="wgOverlayPlay" href="https://play.google.com/store/search?q=windul2dblp&c=apps" target="_blank" rel="noopener">앱 보러 가기</a></div></div></div><div class="wg-touch"><button id="wgLeft" aria-label="왼쪽 이동">←</button><button class="wg-dash" id="wgDash" aria-label="대시 사용">⚡</button><button id="wgRight" aria-label="오른쪽 이동">→</button></div></div>
+<div class="wg-stage"><canvas id="wgCanvas" aria-label="가게, 앱, 플레이 에너지와 파워업을 모으고 노이즈를 피하는 우주 러너 게임 화면"></canvas><div class="wg-label"><span>LOCAL SIGNAL</span><b id="wgAutoBadge">AUTO PILOT</b><b id="wgPowerBadge">DASH READY</b></div><div class="wg-control-hint" id="wgControlHint">화면을 누르거나 드래그해 즉시 이동</div><div class="wg-overlay" id="wgOverlay"><div class="wg-message"><span id="wgKicker">READY?</span><h3 id="wgTitle">75초 홍보 미션에 도전하세요</h3><p id="wgBody">화면을 누르거나 드래그하면 즉시 이동합니다. 같은 위치를 빠르게 두 번 누르거나 ⚡ 버튼으로 대시하세요.</p><div class="wg-message-actions"><button id="wgOverlayStart">게임 시작</button><a id="wgOverlayPlay" href="https://play.google.com/store/search?q=windul2dblp&c=apps" target="_blank" rel="noopener">앱 보러 가기</a></div></div></div><div class="wg-touch"><button id="wgLeft" aria-label="왼쪽 이동">←</button><button class="wg-dash" id="wgDash" aria-label="대시 사용">⚡</button><button id="wgRight" aria-label="오른쪽 이동">→</button></div></div>
 <div class="wg-controls"><button class="wg-start" id="wgStart">▶ 시작</button><button id="wgStop" disabled>■ 정지</button><button id="wgReset">↺ 처음으로</button><button id="wgAuto">✦ 자동플레이</button><a href="https://windul2.github.io/Windul2dblpPromoV2/" target="_blank" rel="noopener">⌂ 메인</a><a class="wg-play" href="https://play.google.com/store/search?q=windul2dblp&c=apps" target="_blank" rel="noopener">Google Play ↗</a></div>
 </div>
 <div class="wg-links"><div><span>MORE FROM WINDUL2DBLP</span><strong>소개와 공개 작품은 개발자 메인 페이지에서 확인할 수 있습니다.</strong></div><nav><a href="https://windul2.github.io/Windul2dblpPromoV2/" target="_blank" rel="noopener">개발자 메인 ↗</a><a class="wg-gp" href="https://play.google.com/store/search?q=windul2dblp&c=apps" target="_blank" rel="noopener">Google Play 검색 ↗</a></nav></div>
@@ -116,6 +117,7 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
     autoBadge: byId("wgAutoBadge"),
     powerBadge: byId("wgPowerBadge"),
     dash: byId("wgDash"),
+    controlHint: byId("wgControlHint"),
   };
   const styles = {
     shop: { label: "가게", color: "#80f0bc", points: 120 },
@@ -128,9 +130,12 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
   const keys = { left: false, right: false };
   let state;
   let pointerActive = false;
+  let activePointerId = null;
+  let pointerStart = null;
   let previousTime = performance.now();
   let hudClock = 0;
-  let lastTap = 0;
+  let lastTap = { time: 0, x: 0, y: 0 };
+  let nextItemId = 1;
 
   function clamp(value, min, max) {
     return Math.max(min, Math.min(max, value));
@@ -179,6 +184,9 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
       elapsed: 0,
       status: "ready",
       autoplay: false,
+      autoTargetId: null,
+      autoDangerId: null,
+      autoDodgeX: null,
       flash: 0,
       shake: 0,
       shield: 0,
@@ -193,6 +201,7 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
       particles: [],
       popups: [],
       stars: makeStars(),
+      inputUsed: false,
     };
   }
 
@@ -214,6 +223,8 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
     ui.stop.disabled = state.status !== "playing";
     ui.auto.classList.toggle("active", state.autoplay);
     ui.autoBadge.classList.toggle("on", state.autoplay);
+    ui.auto.textContent = state.autoplay ? "✦ 자동 ON" : "✦ 자동플레이";
+    ui.auto.setAttribute("aria-pressed", String(state.autoplay));
 
     ui.powerBadge.className = "";
     if (state.shield > 0 && state.magnet > 0) {
@@ -241,6 +252,7 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
         ? `대시 재사용까지 ${Math.ceil(state.dashCooldown)}초`
         : "대시 사용",
     );
+    ui.controlHint.classList.toggle("hide", state.inputUsed || state.autoplay || state.status !== "playing");
   }
 
   function showMessage(type) {
@@ -266,7 +278,7 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
         ready: [
           "75 SEC MISSION",
           "오래 살아남을수록 점수가 커집니다",
-          "드래그·방향키로 이동하고, 더블 탭 또는 Space 키로 대시하세요.",
+          "화면을 누르거나 드래그하면 즉시 이동합니다. 같은 위치를 빠르게 두 번 누르거나 ⚡ 버튼으로 대시하세요.",
           "게임 시작",
         ],
         paused: [
@@ -297,6 +309,7 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
       state.best = Math.max(previous.best, loadBest());
     }
     showMessage("ready");
+    ui.controlHint.classList.add("hide");
     syncHud();
   }
 
@@ -318,15 +331,34 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
     syncHud();
   }
 
-  function autoplay() {
+  function toggleAutoplay() {
+    if (state.autoplay) {
+      state.autoplay = false;
+      state.autoTargetId = null;
+      state.autoDangerId = null;
+      state.autoDodgeX = null;
+      state.targetX = state.playerX;
+      keys.left = false;
+      keys.right = false;
+      state.bannerText = "MANUAL CONTROL";
+      state.bannerTime = 0.85;
+      syncHud();
+      return;
+    }
     if (state.status === "complete" || state.status === "gameover") reset();
     state.autoplay = true;
+    state.autoTargetId = null;
+    state.autoDangerId = null;
+    state.autoDodgeX = null;
+    keys.left = false;
+    keys.right = false;
     state.status = "playing";
     if (state.elapsed === 0) {
       state.bannerText = "AUTO PILOT";
       state.bannerTime = 1.2;
     }
     ui.overlay.classList.add("hide");
+    ui.controlHint.classList.add("hide");
     syncHud();
   }
 
@@ -368,6 +400,7 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
     else if (random < 0.72) kind = "app";
     else kind = "game";
     state.items.push({
+      id: nextItemId++,
       kind,
       x: 38 + Math.random() * Math.max(20, state.width - 76),
       y: -38,
@@ -498,23 +531,49 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
     }
 
     if (state.autoplay) {
-      const danger = state.items
-        .filter((item) => item.kind === "noise" && item.y > state.playerY - 150 && Math.abs(item.x - state.playerX) < 78)
-        .sort((a, b) => b.y - a.y)[0];
+      const dangerCandidates = state.items
+        .filter((item) => item.kind === "noise" && item.y > state.playerY - 155 && Math.abs(item.x - state.playerX) < 82)
+        .sort((a, b) => b.y - a.y);
+      const lockedDanger = state.items.find(
+        (item) => item.id === state.autoDangerId
+          && item.kind === "noise"
+          && item.y > state.playerY - 175
+          && Math.abs(item.x - state.playerX) < 112,
+      );
+      let danger = lockedDanger || dangerCandidates[0];
+
       if (danger) {
+        if (danger.id !== state.autoDangerId || state.autoDodgeX === null) {
+          state.autoDangerId = danger.id;
+          state.autoTargetId = null;
+          const roomOnLeft = danger.x - 34;
+          const roomOnRight = state.width - 34 - danger.x;
+          state.autoDodgeX = roomOnRight >= roomOnLeft
+            ? Math.min(state.width - 34, danger.x + 145)
+            : Math.max(34, danger.x - 145);
+        }
         if (state.dashCooldown <= 0 && danger.y > state.playerY - 95) triggerDash();
-        state.targetX = danger.x < state.width / 2
-          ? Math.min(state.width - 34, danger.x + 140)
-          : Math.max(34, danger.x - 140);
+        state.targetX += (state.autoDodgeX - state.targetX) * Math.min(1, delta * 10);
       } else {
-        const target = state.items
-          .filter((item) => item.kind !== "noise" && item.y < state.playerY)
-          .sort((a, b) => {
-            const aPower = a.kind === "shield" || a.kind === "magnet" ? 1 : 0;
-            const bPower = b.kind === "shield" || b.kind === "magnet" ? 1 : 0;
-            return bPower - aPower || b.y - a.y;
-          })[0];
-        state.targetX = target ? target.x : state.width / 2;
+        state.autoDangerId = null;
+        state.autoDodgeX = null;
+        let target = state.items.find(
+          (item) => item.id === state.autoTargetId && item.kind !== "noise" && item.y < state.playerY + 8,
+        );
+        if (!target) {
+          target = state.items
+            .filter((item) => item.kind !== "noise" && item.y < state.playerY)
+            .sort((a, b) => {
+              const aPower = a.kind === "shield" || a.kind === "magnet" ? 1 : 0;
+              const bPower = b.kind === "shield" || b.kind === "magnet" ? 1 : 0;
+              const aTravel = Math.abs(a.x - state.playerX) * 0.18;
+              const bTravel = Math.abs(b.x - state.playerX) * 0.18;
+              return bPower - aPower || (b.y - bTravel) - (a.y - aTravel);
+            })[0];
+          state.autoTargetId = target ? target.id : null;
+        }
+        const desiredX = target ? target.x : state.width / 2;
+        state.targetX += (desiredX - state.targetX) * Math.min(1, delta * 5.5);
       }
     } else {
       const direction = Number(keys.right) - Number(keys.left);
@@ -523,7 +582,7 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
       }
     }
 
-    const followSpeed = state.dashActive > 0 ? 30 : state.autoplay ? 9.5 : 17;
+    const followSpeed = state.dashActive > 0 ? 34 : state.autoplay ? 9.5 : 24;
     state.playerX += (state.targetX - state.playerX) * Math.min(1, delta * followSpeed);
 
     const remaining = [];
@@ -784,7 +843,8 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
     ctx.clearRect(0, 0, width, height);
     ctx.save();
     if (state.shake > 0) {
-      ctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 5);
+      const recoil = clamp(state.shake / 0.22, 0, 1);
+      ctx.translate(0, Math.sin(state.elapsed * 48) * 1.2 * recoil);
     }
     drawBackground(width, height);
     drawItems();
@@ -816,27 +876,50 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
     requestAnimationFrame(loop);
   }
 
+  function markManualInput() {
+    state.autoplay = false;
+    state.autoTargetId = null;
+    state.autoDangerId = null;
+    state.autoDodgeX = null;
+    state.inputUsed = true;
+    ui.controlHint.classList.add("hide");
+  }
+
   function pointTo(clientX, direct = false) {
-    if (state.autoplay) return;
     const rect = canvas.getBoundingClientRect();
     state.targetX = clamp(clientX - rect.left, 30, state.width - 30);
     if (direct) {
-      state.playerX += (state.targetX - state.playerX) * 0.72;
+      state.playerX += (state.targetX - state.playerX) * 0.86;
     }
+  }
+
+  function nudge(direction) {
+    const step = clamp(state.width * 0.2, 64, 118);
+    state.targetX = clamp(state.targetX + (direction === "left" ? -step : step), 30, state.width - 30);
+    state.playerX += (state.targetX - state.playerX) * 0.48;
   }
 
   function holdButton(id, direction) {
     const button = byId(id);
+    const release = (event) => {
+      keys[direction] = false;
+      button.classList.remove("pressed");
+      if (event && button.hasPointerCapture && button.hasPointerCapture(event.pointerId)) {
+        button.releasePointerCapture(event.pointerId);
+      }
+    };
     button.addEventListener("pointerdown", (event) => {
       event.preventDefault();
+      if (!event.isPrimary) return;
+      markManualInput();
+      nudge(direction);
       keys[direction] = true;
-      state.autoplay = false;
+      button.classList.add("pressed");
+      if (button.setPointerCapture) button.setPointerCapture(event.pointerId);
       syncHud();
     });
-    ["pointerup", "pointerleave", "pointercancel"].forEach((name) =>
-      button.addEventListener(name, () => {
-        keys[direction] = false;
-      }),
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach((name) =>
+      button.addEventListener(name, release),
     );
   }
 
@@ -850,31 +933,61 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
   ui.start.addEventListener("click", start);
   ui.stop.addEventListener("click", stop);
   ui.reset.addEventListener("click", reset);
-  ui.auto.addEventListener("click", autoplay);
+  ui.auto.addEventListener("click", toggleAutoplay);
   ui.overlayStart.addEventListener("click", start);
   ui.dash.addEventListener("pointerdown", (event) => {
     event.preventDefault();
+    markManualInput();
     triggerDash();
   });
 
   canvas.addEventListener("pointerdown", (event) => {
-    const now = performance.now();
+    if (!event.isPrimary || state.status !== "playing") return;
+    event.preventDefault();
     pointerActive = true;
-    state.autoplay = false;
+    activePointerId = event.pointerId;
+    pointerStart = {
+      x: event.clientX,
+      y: event.clientY,
+      time: performance.now(),
+    };
+    markManualInput();
     pointTo(event.clientX, true);
-    if (now - lastTap < 285) triggerDash();
-    lastTap = now;
     canvas.setPointerCapture(event.pointerId);
     syncHud();
-  });
+  }, { passive: false });
   canvas.addEventListener("pointermove", (event) => {
-    if (pointerActive) pointTo(event.clientX, true);
-  });
-  canvas.addEventListener("pointerup", () => {
+    if (!pointerActive || event.pointerId !== activePointerId) return;
+    event.preventDefault();
+    const samples = event.getCoalescedEvents ? event.getCoalescedEvents() : [event];
+    const latest = samples[samples.length - 1] || event;
+    pointTo(latest.clientX, true);
+  }, { passive: false });
+  canvas.addEventListener("pointerup", (event) => {
+    if (event.pointerId !== activePointerId) return;
+    const now = performance.now();
+    const travel = pointerStart
+      ? Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y)
+      : Infinity;
+    const duration = pointerStart ? now - pointerStart.time : Infinity;
+    if (travel < 18 && duration < 240) {
+      const sameSpot = Math.hypot(event.clientX - lastTap.x, event.clientY - lastTap.y) < 46;
+      if (sameSpot && now - lastTap.time < 310) {
+        triggerDash();
+        lastTap.time = 0;
+      } else {
+        lastTap = { time: now, x: event.clientX, y: event.clientY };
+      }
+    }
     pointerActive = false;
+    activePointerId = null;
+    pointerStart = null;
   });
-  canvas.addEventListener("pointercancel", () => {
+  canvas.addEventListener("pointercancel", (event) => {
+    if (event.pointerId !== activePointerId) return;
     pointerActive = false;
+    activePointerId = null;
+    pointerStart = null;
   });
   holdButton("wgLeft", "left");
   holdButton("wgRight", "right");
@@ -886,16 +999,21 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
         event.preventDefault();
       }
       if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") {
+        if (!keys.left) nudge("left");
         keys.left = true;
-        state.autoplay = false;
+        markManualInput();
         syncHud();
       }
       if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") {
+        if (!keys.right) nudge("right");
         keys.right = true;
-        state.autoplay = false;
+        markManualInput();
         syncHud();
       }
-      if (event.key === " " || event.key === "Shift") triggerDash();
+      if (event.key === " " || event.key === "Shift") {
+        markManualInput();
+        triggerDash();
+      }
       if (event.key.toLowerCase() === "p") (state.status === "playing" ? stop : start)();
       if (event.key === "Enter" && state.status !== "playing") start();
     },
@@ -904,6 +1022,15 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
   addEventListener("keyup", (event) => {
     if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") keys.left = false;
     if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") keys.right = false;
+  });
+  addEventListener("blur", () => {
+    keys.left = false;
+    keys.right = false;
+    pointerActive = false;
+    activePointerId = null;
+    pointerStart = null;
+    byId("wgLeft").classList.remove("pressed");
+    byId("wgRight").classList.remove("pressed");
   });
 })();
 
