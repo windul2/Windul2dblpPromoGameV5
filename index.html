@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#040713" />
+<meta name="description" content="windul2dblp 1인 개발자의 소상공인 홍보용 네온 아케이드 웹게임" />
+<meta property="og:title" content="windul2dblp 소상공인 홍보 웹게임" />
+<meta property="og:description" content="동네 가게의 매력을 세상으로 발사!" />
+<meta property="og:type" content="website" />
+<title>windul2dblp 소상공인 홍보 웹게임</title>
+<style id="windul2-game-styles">
+:root{color-scheme:dark;--txt:#f5f7ff;--muted:#a9b4ce;--line:#ffffff18;--cyan:#35d7ff;--violet:#8a7dff;--lime:#80f0bc}
+*{box-sizing:border-box}
+html{background:#040713;scroll-behavior:smooth}
+body{margin:0;min-width:320px;background:radial-gradient(circle at 16% -10%,#344a9b55,transparent 34rem),radial-gradient(circle at 88% 30%,#00ddff20,transparent 28rem),#040713;color:var(--txt);font-family:Arial,"Pretendard","Noto Sans KR",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;-webkit-tap-highlight-color:transparent}.wrap{width:min(1180px,calc(100% - 32px));margin:auto}
+.game-nav{align-items:center;backdrop-filter:blur(18px);background:#040713d9;border-bottom:1px solid var(--line);display:flex;height:70px;justify-content:space-between;margin:0 auto;max-width:1180px;position:relative;z-index:20}
+.game-brand{align-items:center;display:flex;font-size:16px;font-weight:900;gap:10px}.game-brand i{align-items:center;background:linear-gradient(145deg,var(--violet),var(--cyan));border-radius:11px;color:#06101b;display:flex;font-style:normal;height:36px;justify-content:center;width:36px}.game-brand small{color:#718097;display:block;font-size:8px;letter-spacing:.15em;margin-top:3px}
+.game-nav nav{display:flex;gap:8px}.game-nav nav a{align-items:center;border:1px solid var(--line);border-radius:999px;display:flex;font-size:11px;font-weight:900;height:40px;justify-content:center;padding:0 14px}.game-nav nav a:last-child{background:#fff;border-color:#fff;color:#06101b}
+.game-only{min-height:100vh;padding:0 18px 50px;position:relative}.game-only::before{background-image:radial-gradient(circle,#ffffff16 1px,transparent 1px);background-size:28px 28px;content:"";inset:0;mask-image:linear-gradient(to bottom,#000,transparent 75%);opacity:.3;pointer-events:none;position:absolute}
+.wg-promo{padding:64px 0 30px;position:relative}
+.wg-promo::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 25%,#35d7ff18,transparent 35%),radial-gradient(circle at 12% 78%,#8a7dff18,transparent 32%);pointer-events:none}
+.wg-head{display:grid;grid-template-columns:1.2fr .8fr;align-items:end;gap:36px;margin-bottom:26px;position:relative}
+.wg-kicker{color:#76e6ff;font-size:11px;font-weight:900;letter-spacing:.2em;margin-bottom:12px}
+.wg-head h2{font-size:clamp(43px,6vw,78px);letter-spacing:-.06em;line-height:.95;margin:0}
+.wg-head h2 span{display:block;background:linear-gradient(90deg,#fff,#6ee5ff 55%,#a995ff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:8px}
+.wg-head p{color:#a9b4ce;line-height:1.72;margin:0}.wg-head b{color:#fff}
+.wg-box{position:relative;border:1px solid #ffffff26;border-radius:28px;overflow:hidden;background:linear-gradient(145deg,#151f3b,#050914);box-shadow:0 32px 100px #0009}
+.wg-hud{min-height:68px;padding:0 22px;display:grid;grid-template-columns:1fr 2fr .75fr .75fr;align-items:center;background:#070d1cec;border-bottom:1px solid #ffffff16}
+.wg-stat{display:flex;align-items:center;gap:10px;min-height:34px;padding:6px 17px;border-right:1px solid #ffffff13}.wg-stat:first-child{padding-left:0}.wg-stat:last-child{border:0}
+.wg-stat span{font-size:9px;letter-spacing:.16em;color:#708099;font-weight:900}.wg-stat strong{font-size:18px;letter-spacing:.04em}
+.wg-energy{align-items:center}.wg-energybar{height:7px;flex:1;min-width:72px;border-radius:99px;background:#19253a;overflow:hidden}.wg-energybar i{display:block;height:100%;width:100%;border-radius:inherit;background:linear-gradient(90deg,#8a7dff,#35d7ff,#80f0bc);box-shadow:0 0 14px #35d7ff;transition:.18s}.wg-energy strong{font-size:12px}.wg-combo strong{color:#80f0bc}
+.wg-stage{height:clamp(430px,55vw,620px);max-height:620px;position:relative;overflow:hidden}.wg-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.wg-label{position:absolute;left:18px;top:16px;display:flex;gap:7px;pointer-events:none}.wg-label span,.wg-label b{padding:7px 9px;border:1px solid #ffffff19;border-radius:999px;background:#07101fbd;backdrop-filter:blur(8px);font-size:8px;letter-spacing:.16em;color:#92a5c3}.wg-label b{display:none;color:#80f0bc;border-color:#80f0bc66}.wg-label b.on{display:block}
+.wg-overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:22px;background:#02050e73;backdrop-filter:blur(4px);transition:.18s}.wg-overlay.hide{opacity:0;pointer-events:none}
+.wg-message{width:min(500px,100%);padding:32px;border:1px solid #ffffff25;border-radius:23px;background:linear-gradient(145deg,#162343ef,#071020f2);box-shadow:0 24px 70px #0009;text-align:center}.wg-message>span{font-size:9px;letter-spacing:.2em;font-weight:900;color:#6ee6ff}.wg-message h3{font-size:clamp(27px,4vw,42px);line-height:1.08;letter-spacing:-.045em;margin:12px 0 11px}.wg-message p{margin:0 auto;color:#aab7ce;line-height:1.65;font-size:14px;max-width:390px}
+.wg-message-actions{display:flex;justify-content:center;gap:8px;margin-top:22px}.wg-message-actions button,.wg-message-actions a{min-height:47px;border:1px solid #ffffff1d;border-radius:13px;padding:0 18px;background:#ffffff0b;color:#fff;font-weight:900;cursor:pointer;align-items:center;justify-content:center}.wg-message-actions button{display:inline-flex;border:0;color:#06101c;background:linear-gradient(90deg,#8a7dff,#35d7ff)}.wg-message-actions a{display:none}.wg-message-actions a.show{display:inline-flex}
+.wg-touch{position:absolute;z-index:4;left:50%;bottom:13px;transform:translateX(-50%);display:none;gap:8px}.wg-touch button{width:72px;height:52px;border-radius:15px;border:1px solid #ffffff2c;background:#07101fc9;color:#fff;font-size:20px;backdrop-filter:blur(8px)}
+.wg-controls{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:8px;padding:12px;background:#050b18e8;border-top:1px solid #ffffff15}.wg-controls button,.wg-controls a{min-height:49px;border:1px solid #ffffff15;border-radius:13px;background:#111b30;color:#e8effa;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}.wg-controls .wg-start{border:0;color:#06101c;background:linear-gradient(90deg,#8a7dff,#35d7ff)}.wg-controls .active{color:#80f0bc;border-color:#80f0bc75;background:#80f0bc14}.wg-controls .wg-play{border:0;color:#06101c;background:#fff;padding:0 17px}.wg-controls button:disabled{opacity:.38;cursor:not-allowed}
+.wg-links{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:15px;padding:19px 21px;border:1px solid #ffffff18;border-radius:20px;background:#ffffff08}.wg-links>div{display:flex;flex-direction:column;gap:5px}.wg-links span{font-size:9px;letter-spacing:.18em;color:#7adfff;font-weight:900}.wg-links strong{font-size:15px}.wg-links nav{position:static;background:transparent;border:0;backdrop-filter:none;display:flex;gap:8px}.wg-links a{min-height:44px;padding:0 15px;border-radius:13px;border:1px solid #ffffff18;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}.wg-links .wg-gp{background:linear-gradient(90deg,#8a7dff,#35d7ff);color:#06101c;border:0}
+@media(max-width:900px){.wg-head{grid-template-columns:1fr;align-items:start}.wg-hud{grid-template-columns:1fr 1.8fr .8fr}.wg-combo{display:none}.wg-controls{grid-template-columns:repeat(3,1fr)}.wg-links{align-items:stretch;flex-direction:column}.wg-links nav{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.wg-promo{padding:42px 0 20px}.wg-head{text-align:center}.wg-head h2{font-size:48px}.wg-head p{font-size:14px}.wg-box{border-radius:21px}.wg-hud{min-height:62px;padding:0 9px;grid-template-columns:.8fr 1.4fr .65fr}.wg-stat{flex-direction:column;justify-content:center;gap:3px;padding:4px 7px}.wg-stat span{font-size:7px}.wg-stat strong{font-size:15px}.wg-energy{display:grid;grid-template-columns:1fr auto;gap:4px 5px}.wg-energy>span{grid-column:1/-1}.wg-energy strong{font-size:9px}.wg-energybar{min-width:52px;width:100%}.wg-stage{height:min(122vw,600px);min-height:455px}.wg-touch{display:flex}.wg-message{padding:27px 17px}.wg-message h3{font-size:28px}.wg-message p{font-size:13px}.wg-message-actions{flex-direction:column}.wg-controls{gap:6px;padding:8px}.wg-controls button,.wg-controls a{font-size:10px;min-height:46px}.wg-controls .wg-play{padding:0 6px}.wg-links{text-align:center;padding:18px 14px}.wg-links nav{grid-template-columns:1fr}.wg-links a{min-height:48px}}
+
+.wg-promo{padding-top:44px}.wg-head{grid-template-columns:1.15fr .85fr}.wg-head h2{font-size:clamp(42px,6.3vw,82px)}.wg-box,.wg-links{position:relative;z-index:2}.wg-links nav{z-index:auto}.wg-links nav a{color:#fff}.wg-links .wg-gp{color:#06101c}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:620px){.game-only{padding-inline:10px}.game-nav{height:62px;padding:0 3px}.game-brand{font-size:13px}.game-brand small{display:none}.game-nav nav a{font-size:9px;height:37px;padding:0 10px}.wg-promo{padding-top:32px}.wg-head h2{font-size:45px}}
+</style>
+<style id="no-scroll-layout">
+html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
+.game-only{display:grid;grid-template-rows:60px minmax(0,1fr);height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:0 10px}
+.game-nav{height:60px;min-height:0;width:100%}
+.wg-promo{height:100%;min-height:0;overflow:hidden;padding:8px 0!important}
+.wg-promo>.wrap{display:grid;gap:7px;grid-template-rows:auto minmax(0,1fr) auto;height:100%;min-height:0;overflow:hidden}
+.wg-head{align-items:center;gap:20px;grid-template-columns:1.15fr .85fr;margin:0;min-height:0}
+.wg-head>div,.wg-head>p{min-width:0}.wg-kicker{font-size:9px;margin-bottom:5px}.wg-head h2{font-size:clamp(28px,4.5vh,48px);line-height:.92}.wg-head h2 span{margin-top:4px}.wg-head p{font-size:12px;line-height:1.42}
+.wg-box{display:grid;grid-template-rows:50px minmax(0,1fr) 50px;height:100%;min-height:0}
+.wg-hud{height:50px;min-height:0;padding:0 16px}.wg-stat{min-height:28px;padding:4px 13px}.wg-stat strong{font-size:15px}
+.wg-stage{height:auto!important;max-height:none!important;min-height:0!important}.wg-stage canvas{height:100%;width:100%}
+.wg-controls{height:50px;min-height:0;padding:5px}.wg-controls button,.wg-controls a{min-height:38px}
+.wg-links{margin:0;min-height:44px;padding:6px 12px}.wg-links>div{gap:2px}.wg-links strong{font-size:12px}.wg-links nav a{min-height:36px}
+.wg-message{max-height:calc(100% - 16px);overflow:hidden;padding:22px}.wg-message h3{font-size:clamp(22px,4vh,35px);margin:8px 0}.wg-message p{font-size:12px;line-height:1.45}.wg-message-actions{margin-top:14px}.wg-message-actions button,.wg-message-actions a{min-height:40px}
+@media(max-width:900px){.wg-box{grid-template-rows:48px minmax(0,1fr) 48px}.wg-hud{height:48px}.wg-controls{grid-template-columns:repeat(6,minmax(0,1fr));height:48px}.wg-controls button,.wg-controls a{font-size:10px;min-height:36px;padding:0 5px}}
+@media(max-width:620px){.game-only{grid-template-rows:52px minmax(0,1fr);padding:0 6px}.game-nav{height:52px}.wg-promo{padding:5px 0!important}.wg-promo>.wrap{gap:5px;width:100%}.wg-head{display:block;text-align:center}.wg-kicker{font-size:7px;margin-bottom:3px}.wg-head h2{font-size:clamp(27px,5.2vh,36px);line-height:.9}.wg-head h2 span{margin-top:3px}.wg-head p{display:none}.wg-box{grid-template-rows:44px minmax(0,1fr) auto}.wg-hud{height:44px;padding:0 6px}.wg-stat{padding:2px 5px}.wg-stat strong{font-size:13px}.wg-stat span{font-size:6px}.wg-controls{gap:3px;grid-template-columns:repeat(3,1fr);height:auto;padding:4px}.wg-controls button,.wg-controls a{font-size:9px;min-height:34px}.wg-links{min-height:39px;padding:3px}.wg-links>div{display:none}.wg-links nav{display:grid;grid-template-columns:1fr 1fr;width:100%}.wg-links nav a{font-size:9px;min-height:34px;padding:0 5px}.wg-message{padding:16px 12px}.wg-message h3{font-size:23px}.wg-message p{font-size:11px}.wg-message-actions{margin-top:10px}.wg-message-actions button,.wg-message-actions a{min-height:36px}.wg-touch{bottom:6px}.wg-touch button{height:42px;width:62px}}
+@media(max-height:620px){.game-only{grid-template-rows:46px minmax(0,1fr)}.game-nav{height:46px}.game-brand small{display:none}.wg-promo{padding:3px 0!important}.wg-promo>.wrap{gap:3px}.wg-kicker{display:none}.wg-head h2{font-size:clamp(23px,5vh,31px)}.wg-head p{display:none}.wg-links{display:none}.wg-box{grid-template-rows:42px minmax(0,1fr) auto}.wg-hud{height:42px}.wg-controls{padding:3px}.wg-controls button,.wg-controls a{min-height:31px}.wg-message{padding:12px}.wg-message h3{font-size:21px}.wg-message p{display:none}.wg-message-actions{margin-top:8px}}
+</style>
+<style id="gameplay-v2-styles">
+.wg-label #wgPowerBadge{border-color:#ffcc7070;color:#ffdc8c}.wg-label #wgPowerBadge.shield{border-color:#80f0bc70;color:#80f0bc}.wg-label #wgPowerBadge.magnet{border-color:#c99aff70;color:#d5b5ff}.wg-label #wgPowerBadge.cooldown{border-color:#ffffff18;color:#728096}
+.wg-touch .wg-dash{background:linear-gradient(145deg,#8a7dffdd,#35d7ffdd);border:0;color:#06101b;font-size:18px;font-weight:900}.wg-touch .wg-dash:disabled{background:#111b30;color:#647189;opacity:.8}
+.wg-stage canvas{cursor:ew-resize}.wg-energybar i{transition:width .12s ease,background .2s ease}.wg-energybar i.danger{background:linear-gradient(90deg,#ff4668,#ffb36b);box-shadow:0 0 14px #ff5c72}
+@media(max-width:620px){.wg-label{gap:4px;left:8px;top:7px}.wg-label span,.wg-label b{font-size:6px;padding:5px 6px}.wg-touch{gap:5px}.wg-touch button{width:58px}.wg-touch .wg-dash{width:50px}}
+</style>
+</head>
+<body>
+<main class="game-only" id="top">
+<header class="game-nav">
+<a class="game-brand" href="#top" aria-label="게임 화면 맨 위로"><i>W</i><span>windul2dblp<small>LOCAL IMPACT ARCADE</small></span></a>
+<nav aria-label="외부 연결"><a href="https://windul2.github.io/Windul2dblpPromoV2/" target="_blank" rel="noopener">개발자 메인</a><a href="https://play.google.com/store/search?q=windul2dblp&c=apps" target="_blank" rel="noopener">Google Play ↗</a></nav>
+</header>
+<section class="wg-promo" aria-label="windul2dblp 로컬 시그널 러너 웹게임"><div class="wrap">
+<div class="wg-head"><div><div class="wg-kicker">LOCAL IMPACT ARCADE</div><h2>동네 가게의 매력을<span>세상으로 발사!</span></h2></div><p><b>75초</b> 동안 홍보 에너지를 모으세요. 실드·자석·대시를 활용하고, 웨이브가 오를수록 강해지는 NOISE를 피하면 더 높은 점수를 얻습니다.</p></div>
+<div class="wg-box">
+<div class="wg-hud"><div class="wg-stat"><span>SCORE</span><strong id="wgScore">0000</strong></div><div class="wg-stat wg-energy"><span>SIGNAL</span><div class="wg-energybar"><i id="wgEnergyBar"></i></div><strong id="wgEnergy">100%</strong></div><div class="wg-stat"><span>TIME</span><strong id="wgTime">75</strong></div><div class="wg-stat wg-combo"><span>CHAIN</span><strong id="wgCombo">×1</strong></div></div>
+<div class="wg-stage"><canvas id="wgCanvas" aria-label="가게, 앱, 플레이 에너지와 파워업을 모으고 노이즈를 피하는 우주 러너 게임 화면"></canvas><div class="wg-label"><span>LOCAL SIGNAL</span><b id="wgAutoBadge">AUTO PILOT</b><b id="wgPowerBadge">DASH READY</b></div><div class="wg-overlay" id="wgOverlay"><div class="wg-message"><span id="wgKicker">READY?</span><h3 id="wgTitle">75초 홍보 미션에 도전하세요</h3><p id="wgBody">드래그·방향키로 이동하고, 더블 탭 또는 Space 키로 대시하세요.</p><div class="wg-message-actions"><button id="wgOverlayStart">게임 시작</button><a id="wgOverlayPlay" href="https://play.google.com/store/search?q=windul2dblp&c=apps" target="_blank" rel="noopener">앱 보러 가기</a></div></div></div><div class="wg-touch"><button id="wgLeft" aria-label="왼쪽 이동">←</button><button class="wg-dash" id="wgDash" aria-label="대시 사용">⚡</button><button id="wgRight" aria-label="오른쪽 이동">→</button></div></div>
+<div class="wg-controls"><button class="wg-start" id="wgStart">▶ 시작</button><button id="wgStop" disabled>■ 정지</button><button id="wgReset">↺ 처음으로</button><button id="wgAuto">✦ 자동플레이</button><a href="https://windul2.github.io/Windul2dblpPromoV2/" target="_blank" rel="noopener">⌂ 메인</a><a class="wg-play" href="https://play.google.com/store/search?q=windul2dblp&c=apps" target="_blank" rel="noopener">Google Play ↗</a></div>
+</div>
+<div class="wg-links"><div><span>MORE FROM WINDUL2DBLP</span><strong>소개와 공개 작품은 개발자 메인 페이지에서 확인할 수 있습니다.</strong></div><nav><a href="https://windul2.github.io/Windul2dblpPromoV2/" target="_blank" rel="noopener">개발자 메인 ↗</a><a class="wg-gp" href="https://play.google.com/store/search?q=windul2dblp&c=apps" target="_blank" rel="noopener">Google Play 검색 ↗</a></nav></div>
+</div></section>
+</main>
+<script id="windul2-game-script">
+(() => {
+  const TOTAL_TIME = 75;
+  const WAVE_SECONDS = 15;
+  const MAX_WAVE = 5;
+  const MAX_OVERLOADS = 3;
+  const canvas = document.getElementById("wgCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const byId = (id) => document.getElementById(id);
+  const ui = {
+    score: byId("wgScore"),
+    energy: byId("wgEnergy"),
+    energyBar: byId("wgEnergyBar"),
+    time: byId("wgTime"),
+    combo: byId("wgCombo"),
+    overlay: byId("wgOverlay"),
+    kicker: byId("wgKicker"),
+    title: byId("wgTitle"),
+    body: byId("wgBody"),
+    overlayStart: byId("wgOverlayStart"),
+    overlayPlay: byId("wgOverlayPlay"),
+    start: byId("wgStart"),
+    stop: byId("wgStop"),
+    reset: byId("wgReset"),
+    auto: byId("wgAuto"),
+    autoBadge: byId("wgAutoBadge"),
+    powerBadge: byId("wgPowerBadge"),
+    dash: byId("wgDash"),
+  };
+  const styles = {
+    shop: { label: "가게", color: "#80f0bc", points: 120 },
+    app: { label: "APP", color: "#35d7ff", points: 100 },
+    game: { label: "PLAY", color: "#aa91ff", points: 140 },
+    shield: { label: "SHIELD", color: "#7fffd0", points: 220 },
+    magnet: { label: "MAGNET", color: "#d09cff", points: 200 },
+    noise: { label: "NOISE", color: "#ff6f88", points: 0 },
+  };
+  const keys = { left: false, right: false };
+  let state;
+  let pointerActive = false;
+  let previousTime = performance.now();
+  let hudClock = 0;
+  let lastTap = 0;
+
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function loadBest() {
+    try {
+      return Math.max(0, Number(localStorage.getItem("windul2-local-signal-best")) || 0);
+    } catch {
+      return 0;
+    }
+  }
+
+  function saveBest(score) {
+    try {
+      localStorage.setItem("windul2-local-signal-best", String(Math.floor(score)));
+    } catch {
+      // High score persistence is optional.
+    }
+  }
+
+  function makeStars() {
+    return Array.from({ length: 76 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      size: 0.5 + Math.random() * 1.8,
+      alpha: 0.22 + Math.random() * 0.7,
+      speed: 7 + Math.random() * 24,
+    }));
+  }
+
+  function fresh() {
+    return {
+      width: 900,
+      height: 520,
+      playerX: 450,
+      targetX: 450,
+      playerY: 455,
+      score: 0,
+      best: loadBest(),
+      energy: 100,
+      combo: 1,
+      comboClock: 0,
+      seconds: TOTAL_TIME,
+      spawnClock: 0,
+      elapsed: 0,
+      status: "ready",
+      autoplay: false,
+      flash: 0,
+      shake: 0,
+      shield: 0,
+      magnet: 0,
+      dashCooldown: 0,
+      dashActive: 0,
+      wave: 1,
+      bannerText: "WAVE 1",
+      bannerTime: 0,
+      overloads: 0,
+      items: [],
+      particles: [],
+      popups: [],
+      stars: makeStars(),
+    };
+  }
+
+  function rankFor(score) {
+    if (score >= 30000) return "S";
+    if (score >= 20000) return "A";
+    if (score >= 12000) return "B";
+    if (score >= 7000) return "C";
+    return "D";
+  }
+
+  function syncHud() {
+    ui.score.textContent = Math.floor(state.score).toString().padStart(4, "0");
+    ui.energy.textContent = `${Math.max(0, Math.round(state.energy))}%`;
+    ui.energyBar.style.width = `${clamp(state.energy, 0, 100)}%`;
+    ui.energyBar.classList.toggle("danger", state.energy <= 30);
+    ui.time.textContent = Math.max(0, Math.ceil(state.seconds)).toString().padStart(2, "0");
+    ui.combo.textContent = `×${state.combo}`;
+    ui.stop.disabled = state.status !== "playing";
+    ui.auto.classList.toggle("active", state.autoplay);
+    ui.autoBadge.classList.toggle("on", state.autoplay);
+
+    ui.powerBadge.className = "";
+    if (state.shield > 0 && state.magnet > 0) {
+      ui.powerBadge.textContent = `DUAL ${Math.ceil(Math.min(state.shield, state.magnet))}s`;
+      ui.powerBadge.classList.add("on", "shield");
+    } else if (state.shield > 0) {
+      ui.powerBadge.textContent = `SHIELD ${Math.ceil(state.shield)}s`;
+      ui.powerBadge.classList.add("on", "shield");
+    } else if (state.magnet > 0) {
+      ui.powerBadge.textContent = `MAGNET ${Math.ceil(state.magnet)}s`;
+      ui.powerBadge.classList.add("on", "magnet");
+    } else if (state.dashCooldown <= 0) {
+      ui.powerBadge.textContent = "DASH READY";
+      ui.powerBadge.classList.add("on");
+    } else {
+      ui.powerBadge.textContent = `DASH ${Math.ceil(state.dashCooldown)}s`;
+      ui.powerBadge.classList.add("on", "cooldown");
+    }
+
+    ui.dash.disabled = state.status !== "playing" || state.dashCooldown > 0;
+    ui.dash.textContent = state.dashCooldown > 0 ? String(Math.ceil(state.dashCooldown)) : "⚡";
+    ui.dash.setAttribute(
+      "aria-label",
+      state.dashCooldown > 0
+        ? `대시 재사용까지 ${Math.ceil(state.dashCooldown)}초`
+        : "대시 사용",
+    );
+  }
+
+  function showMessage(type) {
+    let content;
+    if (type === "complete") {
+      const score = Math.floor(state.score);
+      const best = Math.max(state.best, score);
+      content = [
+        `MISSION CLEAR · RANK ${rankFor(score)}`,
+        `${score.toLocaleString()}점으로 미션 완료!`,
+        `75초를 완주했습니다. 최고 점수 ${best.toLocaleString()}점에 다시 도전해보세요.`,
+        "다시 하기",
+      ];
+    } else if (type === "gameover") {
+      content = [
+        "SIGNAL OVERLOAD",
+        "신호 과부하가 3회 발생했습니다",
+        `이번 점수는 ${Math.floor(state.score).toLocaleString()}점입니다. 실드와 대시를 더 적극적으로 사용해보세요.`,
+        "다시 하기",
+      ];
+    } else {
+      content = {
+        ready: [
+          "75 SEC MISSION",
+          "오래 살아남을수록 점수가 커집니다",
+          "드래그·방향키로 이동하고, 더블 탭 또는 Space 키로 대시하세요.",
+          "게임 시작",
+        ],
+        paused: [
+          "PAUSED",
+          "홍보 신호를 잠시 멈췄습니다",
+          "시작을 누르면 시간과 콤보를 그대로 이어갑니다.",
+          "계속하기",
+        ],
+      }[type];
+    }
+    ui.kicker.textContent = content[0];
+    ui.title.textContent = content[1];
+    ui.body.textContent = content[2];
+    ui.overlayStart.textContent = content[3];
+    ui.overlayPlay.classList.toggle("show", type === "complete");
+    ui.overlay.classList.remove("hide");
+  }
+
+  function reset() {
+    const previous = state;
+    state = fresh();
+    if (previous) {
+      state.width = previous.width;
+      state.height = previous.height;
+      state.playerX = state.targetX = state.width / 2;
+      state.playerY = state.height - 62;
+      state.stars = previous.stars;
+      state.best = Math.max(previous.best, loadBest());
+    }
+    showMessage("ready");
+    syncHud();
+  }
+
+  function start() {
+    if (state.status === "complete" || state.status === "gameover") reset();
+    state.status = "playing";
+    if (state.elapsed === 0) {
+      state.bannerText = "WAVE 1";
+      state.bannerTime = 1.4;
+    }
+    ui.overlay.classList.add("hide");
+    syncHud();
+  }
+
+  function stop() {
+    if (state.status !== "playing") return;
+    state.status = "paused";
+    showMessage("paused");
+    syncHud();
+  }
+
+  function autoplay() {
+    if (state.status === "complete" || state.status === "gameover") reset();
+    state.autoplay = true;
+    state.status = "playing";
+    if (state.elapsed === 0) {
+      state.bannerText = "AUTO PILOT";
+      state.bannerTime = 1.2;
+    }
+    ui.overlay.classList.add("hide");
+    syncHud();
+  }
+
+  function finish(type) {
+    if (state.status !== "playing") return;
+    state.status = type;
+    state.autoplay = false;
+    state.best = Math.max(state.best, Math.floor(state.score));
+    saveBest(state.best);
+    showMessage(type);
+    syncHud();
+  }
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    const oldWidth = state.width || rect.width;
+    const scale = oldWidth ? rect.width / oldWidth : 1;
+    state.width = rect.width;
+    state.height = rect.height;
+    state.playerX = clamp(state.playerX * scale, 30, rect.width - 30);
+    state.targetX = clamp(state.targetX * scale, 30, rect.width - 30);
+    state.playerY = rect.height - 62;
+    state.items.forEach((item) => {
+      item.x = clamp(item.x * scale, item.radius + 3, rect.width - item.radius - 3);
+    });
+    canvas.width = Math.max(1, Math.round(rect.width * ratio));
+    canvas.height = Math.max(1, Math.round(rect.height * ratio));
+  }
+
+  function spawnItem() {
+    const hazardChance = 0.13 + state.wave * 0.025;
+    const random = Math.random();
+    let kind;
+    if (random < hazardChance) kind = "noise";
+    else if (random < hazardChance + 0.045) kind = "shield";
+    else if (random < hazardChance + 0.09) kind = "magnet";
+    else if (random < 0.43) kind = "shop";
+    else if (random < 0.72) kind = "app";
+    else kind = "game";
+    state.items.push({
+      kind,
+      x: 38 + Math.random() * Math.max(20, state.width - 76),
+      y: -38,
+      radius: kind === "noise" ? 21 : kind === "shield" || kind === "magnet" ? 20 : 18 + Math.random() * 5,
+      speed: state.height * (0.145 + state.wave * 0.018 + Math.random() * 0.055),
+      phase: Math.random() * Math.PI * 2,
+      wobble: 6 + Math.random() * 15,
+    });
+  }
+
+  function burst(x, y, color, text) {
+    for (let index = 0; index < 9; index += 1) {
+      const angle = (Math.PI * 2 * index) / 9 + Math.random() * 0.3;
+      const speed = 35 + Math.random() * 75;
+      state.particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 0.55 + Math.random() * 0.35,
+        color,
+        size: 1.5 + Math.random() * 2.5,
+      });
+    }
+    if (text) {
+      state.popups.push({ x, y: y - 8, text, color, life: 0.9 });
+    }
+  }
+
+  function triggerDash() {
+    if (state.status !== "playing" || state.dashCooldown > 0) return;
+    state.dashActive = 0.48;
+    state.dashCooldown = 3.2;
+    state.shake = 0.16;
+    const direction = Number(keys.right) - Number(keys.left);
+    if (direction) {
+      state.targetX = clamp(state.playerX + direction * Math.min(180, state.width * 0.3), 30, state.width - 30);
+    }
+    burst(state.playerX, state.playerY, "#7ceeff", "DASH");
+    syncHud();
+  }
+
+  function collect(item) {
+    const style = styles[item.kind];
+    if (item.kind === "noise") {
+      if (state.dashActive > 0) {
+        state.score += 160 * state.combo;
+        burst(item.x, item.y, "#ff8ba0", "+NOISE BREAK");
+        return;
+      }
+      if (state.shield > 0) {
+        state.shield = 0;
+        state.score += 80;
+        burst(item.x, item.y, "#80f0bc", "BLOCK");
+        return;
+      }
+      state.energy -= 16 + state.wave * 2;
+      state.combo = 1;
+      state.comboClock = 0;
+      state.flash = 1;
+      state.shake = 0.22;
+      burst(item.x, item.y, "#ff6f88", `-${16 + state.wave * 2}%`);
+      return;
+    }
+
+    if (item.kind === "shield") {
+      state.shield = Math.max(state.shield, 8);
+      burst(item.x, item.y, style.color, "SHIELD 8s");
+    } else if (item.kind === "magnet") {
+      state.magnet = Math.max(state.magnet, 7);
+      burst(item.x, item.y, style.color, "MAGNET 7s");
+    } else {
+      burst(item.x, item.y, style.color, `+${style.points * state.combo}`);
+    }
+    state.score += style.points * state.combo;
+    state.combo = Math.min(8, state.combo + 1);
+    state.comboClock = 2.6;
+    state.energy = Math.min(100, state.energy + 2.5);
+  }
+
+  function updateEffects(delta) {
+    state.particles.forEach((particle) => {
+      particle.x += particle.vx * delta;
+      particle.y += particle.vy * delta;
+      particle.vy += 55 * delta;
+      particle.life -= delta;
+    });
+    state.particles = state.particles.filter((particle) => particle.life > 0);
+    state.popups.forEach((popup) => {
+      popup.y -= 28 * delta;
+      popup.life -= delta;
+    });
+    state.popups = state.popups.filter((popup) => popup.life > 0);
+  }
+
+  function update(delta) {
+    state.elapsed += delta;
+    state.seconds -= delta;
+    state.spawnClock += delta;
+    state.flash = Math.max(0, state.flash - delta * 3.4);
+    state.shake = Math.max(0, state.shake - delta);
+    state.shield = Math.max(0, state.shield - delta);
+    state.magnet = Math.max(0, state.magnet - delta);
+    state.dashCooldown = Math.max(0, state.dashCooldown - delta);
+    state.dashActive = Math.max(0, state.dashActive - delta);
+    state.bannerTime = Math.max(0, state.bannerTime - delta);
+    updateEffects(delta);
+
+    if (state.comboClock > 0) {
+      state.comboClock -= delta;
+    } else if (state.combo > 1) {
+      state.combo -= 1;
+      state.comboClock = 0.75;
+    }
+
+    const nextWave = Math.min(MAX_WAVE, 1 + Math.floor((TOTAL_TIME - Math.max(0, state.seconds)) / WAVE_SECONDS));
+    if (nextWave !== state.wave) {
+      state.wave = nextWave;
+      state.bannerText = `WAVE ${state.wave}`;
+      state.bannerTime = 1.55;
+      state.energy = Math.min(100, state.energy + 10);
+    }
+
+    const interval = Math.max(0.34, 0.72 - state.wave * 0.065 - (state.autoplay ? 0.025 : 0));
+    while (state.spawnClock >= interval) {
+      state.spawnClock -= interval;
+      spawnItem();
+    }
+
+    if (state.autoplay) {
+      const danger = state.items
+        .filter((item) => item.kind === "noise" && item.y > state.playerY - 150 && Math.abs(item.x - state.playerX) < 78)
+        .sort((a, b) => b.y - a.y)[0];
+      if (danger) {
+        if (state.dashCooldown <= 0 && danger.y > state.playerY - 95) triggerDash();
+        state.targetX = danger.x < state.width / 2
+          ? Math.min(state.width - 34, danger.x + 140)
+          : Math.max(34, danger.x - 140);
+      } else {
+        const target = state.items
+          .filter((item) => item.kind !== "noise" && item.y < state.playerY)
+          .sort((a, b) => {
+            const aPower = a.kind === "shield" || a.kind === "magnet" ? 1 : 0;
+            const bPower = b.kind === "shield" || b.kind === "magnet" ? 1 : 0;
+            return bPower - aPower || b.y - a.y;
+          })[0];
+        state.targetX = target ? target.x : state.width / 2;
+      }
+    } else {
+      const direction = Number(keys.right) - Number(keys.left);
+      if (direction) {
+        state.targetX = clamp(state.targetX + direction * 620 * delta, 30, state.width - 30);
+      }
+    }
+
+    const followSpeed = state.dashActive > 0 ? 30 : state.autoplay ? 9.5 : 17;
+    state.playerX += (state.targetX - state.playerX) * Math.min(1, delta * followSpeed);
+
+    const remaining = [];
+    for (const item of state.items) {
+      item.y += item.speed * delta;
+      item.x += Math.sin(state.elapsed * 2.1 + item.phase) * item.wobble * delta;
+
+      if (state.magnet > 0 && item.kind !== "noise" && item.y > state.playerY - 240) {
+        item.x += (state.playerX - item.x) * Math.min(1, delta * 3.8);
+      }
+      item.x = clamp(item.x, item.radius + 3, state.width - item.radius - 3);
+
+      const distance = Math.hypot(item.x - state.playerX, item.y - state.playerY);
+      const dashBreak = item.kind === "noise" && state.dashActive > 0 && distance < 125;
+      const collision = distance < item.radius + 27;
+      if (dashBreak || collision) {
+        collect(item);
+        continue;
+      }
+      if (item.y >= state.height + 48) {
+        if (item.kind === "noise" && Math.abs(item.x - state.playerX) < 72) {
+          state.score += 35 * state.combo;
+          state.comboClock = Math.max(state.comboClock, 1.2);
+          burst(state.playerX, state.playerY - 30, "#ffcf70", "NEAR +35");
+        }
+        continue;
+      }
+      remaining.push(item);
+    }
+    state.items = remaining;
+
+    if (state.energy <= 0) {
+      state.overloads += 1;
+      if (state.overloads >= MAX_OVERLOADS) {
+        finish("gameover");
+        return;
+      }
+      state.energy = 58;
+      state.score = Math.max(0, state.score - 500);
+      state.shield = 2.5;
+      state.combo = 1;
+      state.bannerText = `SIGNAL REPAIR ${state.overloads}/2`;
+      state.bannerTime = 1.8;
+      state.flash = 1;
+    }
+
+    if (state.seconds <= 0) {
+      state.seconds = 0;
+      finish("complete");
+    }
+  }
+
+  function drawBackground(width, height) {
+    const background = ctx.createLinearGradient(0, 0, 0, height);
+    background.addColorStop(0, state.wave >= 4 ? "#120a2c" : "#080e26");
+    background.addColorStop(0.55, "#080e1b");
+    background.addColorStop(1, "#02050c");
+    ctx.fillStyle = background;
+    ctx.fillRect(0, 0, width, height);
+    const aura = ctx.createRadialGradient(
+      state.playerX,
+      state.playerY,
+      3,
+      state.playerX,
+      state.playerY,
+      Math.min(width, height) * 0.72,
+    );
+    aura.addColorStop(0, "rgba(53,215,255,.17)");
+    aura.addColorStop(0.45, "rgba(138,125,255,.06)");
+    aura.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = aura;
+    ctx.fillRect(0, 0, width, height);
+
+    for (const star of state.stars) {
+      const starY = (star.y * height + state.elapsed * star.speed * (1 + state.wave * 0.07)) % height;
+      ctx.globalAlpha = star.alpha;
+      ctx.fillStyle = "#e2fbff";
+      ctx.beginPath();
+      ctx.arc(star.x * width, starY, star.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.save();
+    ctx.translate(width / 2, height * 0.74);
+    ctx.strokeStyle = "rgba(53,215,255,.12)";
+    ctx.lineWidth = 1;
+    const drift = (state.elapsed * (42 + state.wave * 4)) % 40;
+    for (let y = -height; y < height; y += 40) {
+      ctx.beginPath();
+      ctx.moveTo(-width, y + drift);
+      ctx.lineTo(width, y + drift);
+      ctx.stroke();
+    }
+    for (let x = -width; x <= width; x += 56) {
+      ctx.beginPath();
+      ctx.moveTo(x, -height);
+      ctx.lineTo(x * 2.4, height);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawItems() {
+    for (const item of state.items) {
+      const style = styles[item.kind];
+      const pulse = 1 + Math.sin(state.elapsed * 5 + item.phase) * 0.06;
+      ctx.save();
+      ctx.translate(item.x, item.y);
+      ctx.scale(pulse, pulse);
+      ctx.shadowColor = style.color;
+      ctx.shadowBlur = item.kind === "noise" ? 16 : 24;
+      const fill = ctx.createRadialGradient(0, -4, 2, 0, 0, item.radius);
+      fill.addColorStop(0, "#fff");
+      fill.addColorStop(0.3, style.color);
+      fill.addColorStop(1, item.kind === "noise" ? "#721426" : "#14254a");
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      if (item.kind === "shield") {
+        for (let side = 0; side < 6; side += 1) {
+          const angle = -Math.PI / 2 + (Math.PI * 2 * side) / 6;
+          const x = Math.cos(angle) * item.radius;
+          const y = Math.sin(angle) * item.radius;
+          if (side === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      } else {
+        ctx.arc(0, 0, item.radius, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = item.kind === "noise" ? "#26040b" : "#06101b";
+      ctx.font = `900 ${item.kind === "shield" || item.kind === "magnet" ? 6 : item.kind === "noise" ? 8 : 9}px system-ui`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(style.label, 0, 1);
+      ctx.restore();
+    }
+  }
+
+  function drawEffects() {
+    for (const particle of state.particles) {
+      ctx.globalAlpha = clamp(particle.life * 1.7, 0, 1);
+      ctx.fillStyle = particle.color;
+      ctx.beginPath();
+      ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    for (const popup of state.popups) {
+      ctx.globalAlpha = clamp(popup.life * 1.5, 0, 1);
+      ctx.fillStyle = popup.color;
+      ctx.font = "900 11px system-ui";
+      ctx.textAlign = "center";
+      ctx.fillText(popup.text, popup.x, popup.y);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawPlayer() {
+    ctx.save();
+    ctx.translate(state.playerX, state.playerY);
+    if (state.dashActive > 0) {
+      const progress = 1 - state.dashActive / 0.48;
+      ctx.strokeStyle = `rgba(124,238,255,${1 - progress})`;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(0, 0, 36 + progress * 100, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    if (state.shield > 0) {
+      ctx.strokeStyle = `rgba(128,240,188,${0.45 + Math.sin(state.elapsed * 7) * 0.2})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(0, 0, 39, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    if (state.magnet > 0) {
+      ctx.setLineDash([5, 8]);
+      ctx.strokeStyle = "rgba(208,156,255,.45)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, 51 + Math.sin(state.elapsed * 5) * 3, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.shadowColor = state.dashActive > 0 ? "#ffffff" : "#45e5ff";
+    ctx.shadowBlur = state.dashActive > 0 ? 42 : 25;
+    const ship = ctx.createLinearGradient(-27, 0, 27, 0);
+    ship.addColorStop(0, "#8a7dff");
+    ship.addColorStop(0.5, "#fff");
+    ship.addColorStop(1, "#35d7ff");
+    ctx.fillStyle = ship;
+    ctx.beginPath();
+    ctx.moveTo(0, -33);
+    ctx.lineTo(27, 22);
+    ctx.lineTo(9, 14);
+    ctx.lineTo(0, 28);
+    ctx.lineTo(-9, 14);
+    ctx.lineTo(-27, 22);
+    ctx.closePath();
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#07101c";
+    ctx.beginPath();
+    ctx.arc(0, 0, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#7ceeff";
+    ctx.font = "900 12px system-ui";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("W", 0, 1);
+    ctx.fillStyle = state.dashActive > 0 ? "rgba(255,255,255,.8)" : "rgba(104,229,255,.47)";
+    ctx.beginPath();
+    ctx.moveTo(-7, 24);
+    ctx.lineTo(0, 46 + Math.sin(state.elapsed * 10) * 4 + (state.dashActive > 0 ? 20 : 0));
+    ctx.lineTo(7, 24);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawOverlayInfo(width, height) {
+    const remainingRatio = clamp(state.seconds / TOTAL_TIME, 0, 1);
+    const progress = ctx.createLinearGradient(0, 0, width, 0);
+    progress.addColorStop(0, "#8a7dff");
+    progress.addColorStop(0.5, "#35d7ff");
+    progress.addColorStop(1, "#80f0bc");
+    ctx.fillStyle = "rgba(255,255,255,.08)";
+    ctx.fillRect(0, 0, width, 4);
+    ctx.fillStyle = progress;
+    ctx.fillRect(0, 0, width * remainingRatio, 4);
+
+    ctx.fillStyle = "rgba(210,225,244,.42)";
+    ctx.font = "800 9px system-ui";
+    ctx.textAlign = "right";
+    ctx.fillText(`WAVE ${state.wave} · BEST ${Math.max(state.best, Math.floor(state.score)).toLocaleString()}`, width - 15, height - 13);
+    ctx.textAlign = "left";
+    ctx.fillText(`REPAIR ${state.overloads}/${MAX_OVERLOADS - 1}`, 15, height - 13);
+
+    if (state.bannerTime > 0) {
+      const alpha = Math.min(1, state.bannerTime * 1.6);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = "#ffffff";
+      ctx.shadowColor = "#35d7ff";
+      ctx.shadowBlur = 20;
+      ctx.font = `900 ${Math.min(42, Math.max(25, width * 0.055))}px system-ui`;
+      ctx.textAlign = "center";
+      ctx.fillText(state.bannerText, width / 2, height * 0.28);
+      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function draw() {
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    const width = state.width;
+    const height = state.height;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    ctx.save();
+    if (state.shake > 0) {
+      ctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 5);
+    }
+    drawBackground(width, height);
+    drawItems();
+    drawEffects();
+    drawPlayer();
+    if (state.flash > 0) {
+      ctx.fillStyle = `rgba(255,55,91,${state.flash * 0.16})`;
+      ctx.fillRect(0, 0, width, height);
+    }
+    ctx.restore();
+    drawOverlayInfo(width, height);
+  }
+
+  function loop(now) {
+    const delta = Math.min(0.034, (now - previousTime) / 1000);
+    previousTime = now;
+    if (state.status === "playing") {
+      update(delta);
+      hudClock += delta;
+      if (hudClock > 0.1) {
+        hudClock = 0;
+        syncHud();
+      }
+    } else {
+      state.elapsed += delta * 0.2;
+      updateEffects(delta);
+    }
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  function pointTo(clientX, direct = false) {
+    if (state.autoplay) return;
+    const rect = canvas.getBoundingClientRect();
+    state.targetX = clamp(clientX - rect.left, 30, state.width - 30);
+    if (direct) {
+      state.playerX += (state.targetX - state.playerX) * 0.72;
+    }
+  }
+
+  function holdButton(id, direction) {
+    const button = byId(id);
+    button.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      keys[direction] = true;
+      state.autoplay = false;
+      syncHud();
+    });
+    ["pointerup", "pointerleave", "pointercancel"].forEach((name) =>
+      button.addEventListener(name, () => {
+        keys[direction] = false;
+      }),
+    );
+  }
+
+  state = fresh();
+  resize();
+  showMessage("ready");
+  syncHud();
+  new ResizeObserver(resize).observe(canvas);
+  requestAnimationFrame(loop);
+
+  ui.start.addEventListener("click", start);
+  ui.stop.addEventListener("click", stop);
+  ui.reset.addEventListener("click", reset);
+  ui.auto.addEventListener("click", autoplay);
+  ui.overlayStart.addEventListener("click", start);
+  ui.dash.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    triggerDash();
+  });
+
+  canvas.addEventListener("pointerdown", (event) => {
+    const now = performance.now();
+    pointerActive = true;
+    state.autoplay = false;
+    pointTo(event.clientX, true);
+    if (now - lastTap < 285) triggerDash();
+    lastTap = now;
+    canvas.setPointerCapture(event.pointerId);
+    syncHud();
+  });
+  canvas.addEventListener("pointermove", (event) => {
+    if (pointerActive) pointTo(event.clientX, true);
+  });
+  canvas.addEventListener("pointerup", () => {
+    pointerActive = false;
+  });
+  canvas.addEventListener("pointercancel", () => {
+    pointerActive = false;
+  });
+  holdButton("wgLeft", "left");
+  holdButton("wgRight", "right");
+
+  addEventListener(
+    "keydown",
+    (event) => {
+      if (["ArrowLeft", "ArrowRight", " ", "Shift", "a", "d", "A", "D", "p", "P"].includes(event.key)) {
+        event.preventDefault();
+      }
+      if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") {
+        keys.left = true;
+        state.autoplay = false;
+        syncHud();
+      }
+      if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") {
+        keys.right = true;
+        state.autoplay = false;
+        syncHud();
+      }
+      if (event.key === " " || event.key === "Shift") triggerDash();
+      if (event.key.toLowerCase() === "p") (state.status === "playing" ? stop : start)();
+      if (event.key === "Enter" && state.status !== "playing") start();
+    },
+    { passive: false },
+  );
+  addEventListener("keyup", (event) => {
+    if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") keys.left = false;
+    if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") keys.right = false;
+  });
+})();
+
+</script>
+</body>
+</html>
